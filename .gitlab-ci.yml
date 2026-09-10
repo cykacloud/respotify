@@ -24,6 +24,11 @@ check:
       files: [pnpm-lock.yaml]
     paths: [.pnpm-store]
   before_script:
+    # `build:verify` compares what it just built against what is committed, so
+    # it shells out to git — and `node:*-alpine` has none. The failure comes
+    # after a successful build, as `sh: git: not found`, which reads as a broken
+    # script rather than a missing package.
+    - apk add --no-cache git
     - corepack enable && corepack prepare pnpm@10 --activate
   script:
     - pnpm install --frozen-lockfile
