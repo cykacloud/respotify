@@ -1,0 +1,35 @@
+# respotify, on every push and merge request.
+#
+# Two node versions rather than one: `dist` is committed and the build has to
+# come out the same on both, which is what `build:verify` below is asserting.
+
+stages: [check]
+
+variables:
+  # pnpm keeps its store outside the project by default, which a fresh container
+  # throws away between jobs. Naming it here is what makes the cache below
+  # actually cache something.
+  PNPM_HOME: /root/.local/share/pnpm
+  npm_config_store_dir: .pnpm-store
+
+check:
+  stage: check
+  tags: [light]
+  image: node:${NODE_VERSION}-alpine
+  parallel:
+    matrix:
+      - NODE_VERSION: ['20', '22']
+  cache:
+    key:
+      files: [pnpm-lock.yaml]
+    paths: [.pnpm-store]
+  before_script:
+    - corepack enable && corepack prepare pnpm@10 --activate
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm typecheck
+    - pnpm lint
+    - pnpm test
+    # dist is committed, so this both builds it and fails if what is in git no
+    # longer matches src.
+    - pnpm build:verify
