@@ -1,20 +1,15 @@
-<p align="center">
-  <img src="./.github/respotify.svg">
-</p>
+<div align="center">
 
-<p align="center">
-  <em>headless spotify auth and track downloader for node — no browser, no official sdk.</em>
-</p>
+<img src=".gitlab/banner.svg" width="100%" alt="respotify: spotify sign-in and downloads for node" />
 
-<p align="center">
-  <a href="#install">install</a> ·
-  <a href="#quick-start">quick start</a> ·
-  <a href="#api">api</a> ·
-  <a href="#how-it-works">how it works</a> ·
-  <a href="#production-notes">production notes</a>
-</p>
+**headless spotify auth and track downloader for node.**
 
----
+no browser, no official sdk.<br>
+one library that runs anywhere node runs.
+
+[install](#install) · [quick start](#quick-start) · [api](#api) · [how it works](#how-it-works) · [production notes](#production-notes)
+
+</div>
 
 ## what it does
 
@@ -237,6 +232,17 @@ interface SpotifyDecryptor {
 - **catch `AuthError` distinctly.** it means the session is dead and needs a real
   reconnect; retrying will not fix it.
 
+## what is in here
+
+```
+src/spotify/       sign-in, the access point, metadata, download, decryptors
+src/widewine/      the license session
+src/utils/         http with retries and proxies, typed errors, base62, aes-cmac
+src/**/*_pb.ts     generated from .proto files, never edited by hand
+dist/              the build, committed: installing from git runs no build
+tests/             node:test, no network
+```
+
 ## development
 
 ```bash
@@ -259,4 +265,6 @@ DEBUG=respotify:* node your-script.js
 - [librespot](https://github.com/librespot-org) — `.proto` definitions for the spotify client
 - [Frooastside/node-widevine](https://github.com/Frooastside/node-widevine) — widevine session handling
 
-used in production by [midvetbmarubot](https://github.com/cykacloud/midvetbmaru).
+## license
+
+[wtfpl](LICENSE). what comes from others is in [third-party notices](THIRD-PARTY-NOTICES.md).
